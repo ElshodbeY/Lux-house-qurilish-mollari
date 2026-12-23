@@ -1,0 +1,139 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+}
+
+.footer {
+    width: 100%;
+    min-height: 514px;
+    background: #151515;
+    color: white;
+    padding: 95px 0 35px;
+    position: relative;
+}
+
+.footer-content {
+    width: 82%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.footer-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.footer-logo h2 {
+    font-size: 24px;
+    color: white;
+}
+
+.phone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.telegram {
+    background: #079bc5;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.address {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.maps {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.maps a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.maps a:hover {
+    color: #079bc5;
+}
+
+.company {
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.inn {
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.copyright {
+    font-size: 15px;
+}
+
+.top-button {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    background: #168db8;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 45px 20px;
+    }
+
+    .footer-content {
+        width: 100%;
+    }
+
+    .phone {
+        font-size: 19px;
+    }
+
+    .footer-logo h2 {
+        font-size: 21px;
+    }
+
+    .copyright {
+        font-size: 13px;
+    }
+}
