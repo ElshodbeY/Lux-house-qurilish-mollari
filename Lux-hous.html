@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux House — Qurilish mollari</title>
+<link rel="stylesheet" href="./Lux-hous.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LUX HOUSE</div>
+    <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#cart">Savat</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Lux House Qurilish Mollari</h1>
+    <p>Sifatli santexnika va qurilish mahsulotlari!</p>
+    <a href="#products" class="btn">Mahsulotlarni ko‘rish</a>
+</div>
+
+<section id="products">
+    <h2 class="section-title">Mahsulotlar katalogi</h2>
+
+    <input
+        class="search"
+        type="text"
+        id="search"
+        placeholder="Mahsulot qidirish..."
+        oninput="searchProducts()"
+    >
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section id="cart">
+    <h2 class="section-title">🛒 Savatcha</h2>
+
+    <div class="cart">
+        <div id="cartItems">Savatcha hozircha bo‘sh.</div>
+        <h3 id="total" style="margin-top:20px;">Jami: 0 so‘m</h3>
+        <button class="order-btn" onclick="orderNow()">
+            Buyurtma berish
+        </button>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Biz bilan bog‘laning</h2>
+    <p><b>Telefon:</b> +998 95 942 33 73</p>
+    <p><b>Manzil:</b> Yakkabog‘, O‘zbekiston</p>
+    <p><b>Kompaniya:</b> KARIDO HOLDING</p>
+    <p><b>INN:</b> 312475296</p>
+</section>
+
+<footer>
+    © 2027–2028 Lux House | Dunyo Santexnik
+</footer>
+
+<script>
+const products = [
+    {
+        name: "Santexnika mahsulotlari",
+        price: 0,
+        image: "image copy.png"
+    },
+    {
+        name: "Qurilish mollari",
+        price: 0,
+        image: "image copy 5.png"
+    }
+];
+
+let cart = [];
+
+function showProducts(list = products) {
+    const container = document.getElementById("productList");
+    container.innerHTML = "";
+
+    list.forEach((product, index) => {
+        container.innerHTML += `
+            <div class="product">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p class="price">
+                    ${product.price > 0
+                        ? product.price.toLocaleString("uz-UZ") + " so‘m"
+                        : "Narxni so‘rang"}
+                </p>
+                <button onclick="addToCart(${products.indexOf(product)})">
+                    Savatga qo‘shish
+                </button>
+            </div>
+        `;
+    });
+}
+
+function searchProducts() {
+    const query = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(query)
+    );
+
+    showProducts(filtered);
+}
+
+function addToCart(index) {
+    cart.push(products[index]);
+    updateCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    const container = document.getElementById("cartItems");
+    const totalElement = document.getElementById("total");
+
+    if (cart.length === 0) {
+        container.innerHTML = "Savatcha hozircha bo‘sh.";
+    } else {
+        container.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <button onclick="removeFromCart(${index})">
+                    O‘chirish
+                </button>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    totalElement.innerText =
+        "Jami: " + total.toLocaleString("uz-UZ") + " so‘m";
+}
+
+function orderNow() {
+    if (cart.length === 0) {
+        alert("Avval savatga mahsulot qo‘shing!");
+        return;
+    }
+
+    const items = cart.map(item => item.name).join(", ");
+
+    const message =
+        "Assalomu alaykum! Lux House do‘konidan buyurtma bermoqchiman.%0A" +
+        "Mahsulotlar: " + encodeURIComponent(items);
+
+    const phone = "998959423373";
+
+    window.open(
+        "https://wa.me/" + phone + "?text=" + message,
+        "_blank"
+    );
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
